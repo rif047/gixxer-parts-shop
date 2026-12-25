@@ -1,0 +1,57 @@
+/* Simple styles for the shop page. No CSS library. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f4f7fd;
+  color: #0d2342;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+header p {
+  max-width: 640px;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #dbe4f5;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.card h2 {
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.card p {
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.price {
+  font-weight: 700;
+  color: #315fe8;
+}
+
+footer {
+  margin-top: 36px;
+  font-size: 14px;
+  color: #5a6b8a;
+}
