@@ -61,20 +61,19 @@ this demo; that is the natural next step for a bigger, live catalog.
 
 ## Files
 
-The page is built from small components, one per section, so each file
-has one clear job. Read `app/page.js` top to bottom and you see the
-whole site in order.
+The page is plain on purpose: white background, black text, one blue
+for links and prices. No gradients, no badges, no stock photos. It
+should read like a small shop's own page, because that is what it is
+a demo of.
 
 | File | What it does |
 |---|---|
-| `app/page.js` | Puts the sections together: header, hero, products, why us, help, footer, chat. A server component. |
-| `components/Header.js` | The sticky top bar with the logo and nav links. |
-| `components/Hero.js` | The big first section: headline, two buttons, trust stats. |
-| `components/ProductCard.js` | One product card. The page makes one per product. |
-| `components/WhyUs.js` | "Why shop with us" and "How the assistant helps" sections. |
-| `components/Footer.js` | The bottom of the site. |
+| `app/page.js` | The whole page top to bottom: intro, price list, about, how the assistant works. A server component. |
+| `components/Header.js` | Top bar: shop name and three links. |
+| `components/ProductList.js` | The price list, one row per product. |
+| `components/Footer.js` | Two lines at the bottom. |
 | `app/ShopChat.js` | The chat: `AiConnect` client, provider and popup. The only client component. |
 | `app/layout.js` | The HTML shell and page title. |
-| `app/globals.css` | All styles, pure CSS in page order, no CSS library. |
-| `lib/products.js` | The six products. Used by the page and by the chat prompt. |
+| `app/globals.css` | All styles, pure CSS, no CSS library. |
+| `lib/products.js` | The six products: name, price, one line each. Used by the page and by the chat prompt. |
 | `.env.example` | Where the free site key goes. |
