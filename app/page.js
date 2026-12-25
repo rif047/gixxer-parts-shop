@@ -1,38 +1,48 @@
-// The shop page. It shows the products and puts the chat on the page.
-// This is a server component, so the product list is in the HTML
-// the server sends, and only the chat runs in the browser.
+// The home page. Read it top to bottom and you see the whole site:
+// header, hero, products, why us, assistant help, footer, chat.
+//
+// This is a server component, so the product list arrives as HTML
+// from the server. Only the chat runs in the browser.
 
 import { products } from '../lib/products';
+import { Header } from '../components/Header';
+import { Hero } from '../components/Hero';
+import { ProductCard } from '../components/ProductCard';
+import { WhyUs, AssistantHelp } from '../components/WhyUs';
+import { Footer } from '../components/Footer';
 import { ShopChat } from './ShopChat';
 
 export default function Home() {
   return (
-    <main>
-      <header>
-        <h1>Gixxer Parts Shop</h1>
-        <p>
-          Small shop, honest parts for Suzuki Gixxer and similar 150cc bikes.
-          Not sure which part fits your bike? Tap{' '}
-          <strong>Ask about a part</strong> and the assistant will help.
-          It answers with your own AI account, so it costs the shop nothing.
-        </p>
-      </header>
+    <div id="top">
+      <Header />
+      <Hero />
 
-      <section className="grid">
-        {products.map((item) => (
-          <article key={item.name} className="card">
-            <h2>{item.name}</h2>
-            <p>{item.about}</p>
-            <p className="price">{item.price} BDT</p>
-          </article>
-        ))}
-      </section>
+      <main>
+        <section className="section" id="products">
+          <div className="wrap">
+            <p className="section-label">Products</p>
+            <h2>Parts in stock</h2>
+            <p className="section-text">
+              Six parts, checked for the Gixxer 150. Sample prices in BDT.
+            </p>
 
-      <footer>
-        <p>Demo shop page built with TensorPass AI Connect. Prices are sample prices.</p>
-      </footer>
+            <div className="grid">
+              {products.map((product) => (
+                <ProductCard key={product.name} product={product} />
+              ))}
+            </div>
+          </div>
+        </section>
 
+        <WhyUs />
+        <AssistantHelp />
+      </main>
+
+      <Footer />
+
+      {/* The AI Connect chat. Its button stays at the bottom corner. */}
       <ShopChat />
-    </main>
+    </div>
   );
 }
