@@ -1,20 +1,16 @@
-// The top bar: shop name on the left, three links on the right.
-// The links jump to sections on the same page.
-
+// Top of the page: a thin dark bar, then the shop name and menu.
 export function Header() {
   return (
-    <header className="site-header">
-      <div className="wrap header-row">
-        <a className="shop-name" href="#top">
-          Gixxer Parts Shop
-        </a>
-
-        <nav className="nav">
+    <>
+      <div className="top-bar">Demo shop. Prices are sample prices.</div>
+      <header className="header">
+        <a className="shop-name" href="#top">Gixxer Parts Shop</a>
+        <nav className="menu">
           <a href="#parts">Parts</a>
           <a href="#about">About</a>
           <a href="#help">Help</a>
         </nav>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

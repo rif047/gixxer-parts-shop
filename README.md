@@ -61,19 +61,37 @@ this demo; that is the natural next step for a bigger, live catalog.
 
 ## Files
 
-The page is plain on purpose: white background, black text, one blue
-for links and prices. No gradients, no badges, no stock photos. It
-should read like a small shop's own page, because that is what it is
-a demo of.
+The design is deliberately restrained: warm off-white background, real
+product photos, large type and generous spacing. The premium feel comes
+from the photos, the type sizes and the white space, not from
+decoration. There are no gradients, badges or template sections.
 
 | File | What it does |
 |---|---|
-| `app/page.js` | The whole page top to bottom: intro, price list, about, how the assistant works. A server component. |
-| `components/Header.js` | Top bar: shop name and three links. |
-| `components/ProductList.js` | The price list, one row per product. |
-| `components/Footer.js` | Two lines at the bottom. |
+| `app/page.js` | The whole page top to bottom: hero, parts, assistant, about. A server component. |
+| `components/Header.js` | Thin dark bar, shop name and three links. |
+| `components/Hero.js` | Headline and buttons on the left, bike photo on the right. |
+| `components/ProductCard.js` | One product card: photo, name, one line, price. |
+| `components/Assistant.js` | How the assistant works, with one example question and answer. |
+| `components/Footer.js` | Shop name and the sample price note. |
 | `app/ShopChat.js` | The chat: `AiConnect` client, provider and popup. The only client component. |
 | `app/layout.js` | The HTML shell and page title. |
 | `app/globals.css` | All styles, pure CSS, no CSS library. |
-| `lib/products.js` | The six products: name, price, one line each. Used by the page and by the chat prompt. |
+| `lib/products.js` | The six products: name, price, one line, photo. Used by the page and by the chat prompt. |
+| `public/images/` | Product and hero photos, local files. |
 | `.env.example` | Where the free site key goes. |
+
+Photos are plain `img` tags, not `next/image`. They are local files,
+so a simple `img` keeps the code easy to read for a beginner.
+
+## Photo sources
+
+Real product photos, downloaded and stored locally in `public/images/`:
+
+- `hero.jpg` — Suzuki Gixxer, via BikeDekho (https://www.bikedekho.com/suzuki/gixxer/images)
+- `chain-lube.jpg` — chain lubricant spray can, via Summit Racing (https://www.summitracing.com/parts/luc-10393-1)
+- `brake-pads.jpg` — motorcycle brake pads, via Canadian Tire (https://preview-www.canadiantire.ca/fr/pdp/961304-plq-frn-bm-1271708p.1271976.html)
+- `engine-oil.jpg` — 10W-40 motorcycle engine oil bottle, via eBay listing photo
+- `air-filter.jpg` — motorcycle air filter, via Dark Horse Motorcycle Parts (https://darkhorsemotorcycleparts.com/twin-power-air-filter-880-519-tr592004)
+- `spark-plug.jpg` — NGK iridium spark plug, via Bosento (https://korean.bosento.com/sale-54443532-original-ngk-motorcycle-iridium-spark-plugs-93921-cpr6eaix-9s-for-honda-wave-125.html)
+- `phone-holder.jpg` — phone holder on a motorcycle handlebar, via Inspire Uplift seller photo
