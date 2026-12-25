@@ -163,7 +163,9 @@ h2 {
 .card-photo {
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 12px;
+  box-sizing: border-box;
   display: block;
   background: #fff;
 }
@@ -267,6 +269,14 @@ h2 {
 
   .grid {
     grid-template-columns: 1fr;
+  }
+
+  .hero-photo {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    background: #fff;
   }
 
   .menu a {
