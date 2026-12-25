@@ -4,7 +4,6 @@
 // visitor's browser and talks to their AI Wallet. The page itself
 // stays a server component.
 
-import { useState } from 'react';
 import { AiConnect } from '@tensorpass/aiconnect';
 import { AiChatPopup, AiConnectProvider } from '@tensorpass/aiconnect-react';
 import '@tensorpass/aiconnect-react/styles.css';
@@ -23,16 +22,15 @@ ${productLines}
 If you are not sure a part fits, ask for the visitor's bike model and year first.
 Keep answers short and simple. Prices are in BDT. Never invent a product or a price.`;
 
-// The site key is public, so the NEXT_PUBLIC_ prefix is fine.
-// Without a key the chat still works through AI Wallet or OpenRouter.
-function createClient() {
-  return new AiConnect({ siteKey: process.env.NEXT_PUBLIC_TENSORPASS_SITE_KEY });
-}
+// One client for the whole page. It is made once, when this file
+// loads in the browser. The site key is public, so the
+// NEXT_PUBLIC_ prefix is fine. Without a key the chat still works
+// through AI Wallet or OpenRouter.
+const client = new AiConnect({
+  siteKey: process.env.NEXT_PUBLIC_TENSORPASS_SITE_KEY,
+});
 
 export function ShopChat() {
-  // useState with a function builds the client once per page load.
-  const [client] = useState(createClient);
-
   return (
     <AiConnectProvider client={client} locale="en">
       <AiChatPopup

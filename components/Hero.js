@@ -3,7 +3,7 @@
 export function Hero() {
   return (
     <section className="hero">
-      <div className="hero-text">
+      <div>
         <p className="label">Suzuki Gixxer 150</p>
         <h1>Parts that fit your Gixxer, without asking around.</h1>
         <p className="hero-about">

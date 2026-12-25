@@ -10,16 +10,18 @@ I ride and maintain a Suzuki Gixxer, so the shop sells the parts I
 actually use: chain lube, brake pads, engine oil, an air filter, a
 spark plug and a phone holder. Prices are sample prices in BDT.
 
+- Live: https://gixxer-parts-shop.vercel.app/
+- Code: https://github.com/rif047/gixxer-parts-shop
+
 ## Run it
 
 ```bash
 npm install
-npm run build
-npm start
+npm run dev
 ```
 
 Then open http://localhost:3000 and tap **Ask about a part**.
-`npm run dev` runs the same app in development mode.
+For a production run: `npm run build`, then `npm start`.
 
 To answer, the visitor connects their AI in the chat window: with the
 AI Wallet browser extension, or by signing in with OpenRouter or
@@ -80,9 +82,17 @@ decoration. There are no gradients, badges or template sections.
 | `lib/products.js` | The six products: name, price, one line, photo. Used by the page and by the chat prompt. |
 | `public/images/` | Product and hero photos, local files. |
 | `.env.example` | Where the free site key goes. |
+| `public/.well-known/tensorpass-site.txt` | One line with the site key, so TensorPass can verify the domain. |
 
 Photos are plain `img` tags, not `next/image`. They are local files,
 so a simple `img` keeps the code easy to read for a beginner.
+
+## Change a product or a price
+
+Edit `lib/products.js` only. That one list feeds both the page and
+the chat prompt, so they always agree. To add a product, copy one
+block, change the name, price and one line, and put its photo in
+`public/images/`.
 
 ## Photo sources
 

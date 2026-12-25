@@ -1,1 +1,18 @@
-{"dependencies":{"@tensorpass/aiconnect":"^0.1.27","@tensorpass/aiconnect-react":"^0.1.27","next":"^16.5.3","react":"^19.3.1","react-dom":"^19.3.1"},"description":"A small motorcycle parts shop page with a TensorPass AI Connect chat that answers on each visitor's own AI account.","name":"gixxer-parts-shop-aiconnect-demo","private":true,"scripts":{"build":"next build","dev":"next dev","start":"next start"},"version":"0.1.0"}
+{
+  "name": "gixxer-parts-shop-aiconnect-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small motorcycle parts shop page with a TensorPass AI Connect chat that answers on each visitor's own AI account.",
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@tensorpass/aiconnect": "^0.1.27",
+    "@tensorpass/aiconnect-react": "^0.1.27",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
